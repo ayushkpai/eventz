@@ -1,0 +1,6 @@
+<h3>Registrations for <%= link_to @event.name, @event %></h3>
+<ul class="registrations">
+    <% @registrations.each do |r| %>
+        <li><%= r.name %></li>
+    <% end %>
+</ul>
