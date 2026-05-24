@@ -1,3 +1,7 @@
+<% if current_user_admin? %>
+  <%= link_to "Add", new_event_path, class: "btn btn-primary" %>
+<% end %>
+
 <% @events.each do |event| %>
   <section class="event">
     <div class="image"><%= image_tag event.image_file_name %></div>

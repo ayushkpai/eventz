@@ -8,8 +8,11 @@
       <div class="register">
         <%= register_or_sold_out(@event) %>
         <%= link_to "People", event_registrations_path(@event), class: "btn btn-success" %>
-        <%= link_to "Edit", edit_event_path(@event), class: "btn btn-secondary" %>
-        <%= link_to "Delete", @event, class: "btn btn-outline-danger", data: { turbo_method: :delete, turbo_confirm: "Are you sure" } %>
+
+        <% if current_user_admin? %>
+          <%= link_to "Edit", edit_event_path(@event), class: "btn btn-secondary" %>
+          <%= link_to "Delete", @event, class: "btn btn-outline-danger", data: { turbo_method: :delete, turbo_confirm: "Are you sure" } %>
+        <% end %>
       </div>
     </div>
 </section>
