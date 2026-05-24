@@ -1,8 +1,22 @@
 <section class="user">
-    <h3><%= @user.name %></h3>
+    <h1><%= @user.name %></h1>
     <h5><%= mail_to(@user.email) %></h5>
     <% if current_user?(@user) %>
         <%= link_to "Edit", edit_user_path(@user), class: "btn btn-secondary" %>
         <%= link_to "Delete", @event, class: "btn btn-outline-danger", data: { turbo_method: :delete, turbo_confirm: "Are you sure" } %>
+    <% end %>
+
+    <% if @registrations.present? %>
+        <h2 class="mt-5 mb-4">Registrations</h2>
+        <div class="registrations-list">
+            <% @registrations.each do |registration| %>
+            <div class="registration-card">
+            <div class="registration-left">
+                <div class="image"><%= image_tag registration.event.image_file_name %></div>
+                <div class="event-info"><%= link_to registration.event.name, registration.event, class: "event-name" %></div>
+            </div>
+            </div>
+            <% end %>
+        </div>
     <% end %>
 </section>

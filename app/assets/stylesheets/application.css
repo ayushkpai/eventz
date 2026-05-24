@@ -272,3 +272,34 @@ form input[type="submit"] {
 .flash.alert {
   background: #f8d7da;
 }
+
+.registration-card {
+  display: flex;
+  align-items: center;
+
+  padding: 20px;
+  margin-bottom: 20px;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+.registration-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.event-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.event-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2d7dbf;
+  text-decoration: none;
+}
