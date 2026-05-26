@@ -11,4 +11,5 @@ Rails.application.routes.draw do
   resource :session, only: [ :new, :create, :destroy ]
   resources :users
   get "signup" => "users#new"
+  get "events/filter/:filter" => "events#index", as: :filtered_events
 end
