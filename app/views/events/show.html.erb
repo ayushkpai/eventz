@@ -1,5 +1,13 @@
 <section class="event-details">
     <div class="image"><%= image_tag @event.image_file_name %></div>
+    
+    <% if current_user %>
+      <div class="likes">
+        <%= like_or_unlike_button(@event, @like) %>
+        <span class="count"><%= @likers.size %></span>
+      </div>
+    <% end %>
+
     <div class="details">
       <h1><%= @event.name %></h1>
       <h3><%= pluralize(@event.capacity, "spot") %> &bull; <%= price(@event) %></h3>
@@ -15,4 +23,15 @@
         <% end %>
       </div>
     </div>
+
+    <aside>
+      <% if @likers.present? %>
+        <h2>Liked by</h2>
+        <ul>
+          <% @likers.each do |user| %>
+            <li><%= link_to user.name, user %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </aside>
 </section>
